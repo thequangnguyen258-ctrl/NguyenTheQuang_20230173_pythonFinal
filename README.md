@@ -1,37 +1,27 @@
-PyGuard — Python Static Code Analysis, Quality Assessment & Change Impact Analyzer
-Course: Programming with Python (IIT3241) — Exam Code: CSPY01
-Institution: East Asia University of Technology (EAUT) — International Training & Cooperation Institute
-Project Title: Development of Python Static Code Analysis Software for Error Detection and Code Quality Assessment
-Student: Nguyen The Quang — Student ID: 20230173 — Class: IT.K14.1
-Lecturer: Pham Duc Duong (duongpd@eaut.edu.vn)
+# PyGuard — Python Static Code Analysis, Quality Assessment & Change Impact Analyzer
 
-1. Project Overview
-PyGuard is a modular desktop and command-line software application written in Python that performs:
+**Course:** Programming with Python (`IIT3241`) — Exam Code: `CSPY01`  
+**Institution:** East Asia University of Technology (EAUT) — International Training & Cooperation Institute  
+**Project Title:** *Development of Python Static Code Analysis Software for Error Detection and Code Quality Assessment*  
+**Student:** Nguyen The Quang — **Student ID:** `20230173` — **Class:** `IT.K14.1`  
+**Lecturer:** Pham Duc Duong (`duongpd@eaut.edu.vn`)
 
-AST-Based Static Code Analysis: Parses Python source files into Abstract Syntax Trees (ast) without executing untrusted code to detect Syntax Errors (SYN001), Security Vulnerabilities (SEC001–SEC004), and Code Smells (SMELL001–SMELL007) with exact line and column references.
-Quantitative Code Quality Assessment: Calculates Total Lines (LOC), Source Lines of Code (SLOC), Comment Density (%), Docstring Coverage (%), McCabe Cyclomatic Complexity (
-M
-M), Maintainability Index (
-M
-I
-∈
-[
-0
-,
-100
-]
-MI∈[0,100]), and a Composite Quality Score (
-0
-–
-100
-0–100, Grade A–F).
-Cross-File Dependency & Change Impact Analysis: Builds an inter-module import and function call graph and runs Breadth-First Search (BFS) over reverse dependency edges to identify Direct Callers (Depth 1), Transitive Downstream Callers (Depth 
-≥
-2
-≥2), Impact Risk Levels, and Git Diff Impact Mapping.
-Persistent SQLite Storage (SQLite3): Saves all scan sessions, per-file metrics, static findings, and dependency edges in data/analysis_history.db so historical analyses remain available across restarts.
-Interactive Desktop GUI (Tkinter / ttk) & Multi-Format Exports: Provides a 4-tab desktop interface with real-time keyword search, severity/category filtering, an integrated source-code snippet inspector, and one-click export to HTML, JSON, and CSV.
-2. Project Directory Structure
+---
+
+## 1. Project Overview
+
+**PyGuard** is a modular desktop and command-line software application written in Python that performs:
+1. **AST-Based Static Code Analysis:** Parses Python source files into Abstract Syntax Trees (`ast`) without executing untrusted code to detect **Syntax Errors (`SYN001`)**, **Security Vulnerabilities (`SEC001`–`SEC004`)**, and **Code Smells (`SMELL001`–`SMELL007`)** with exact line and column references.
+2. **Quantitative Code Quality Assessment:** Calculates Total Lines (`LOC`), Source Lines of Code (`SLOC`), Comment Density (`%`), Docstring Coverage (`%`), **McCabe Cyclomatic Complexity ($M$)**, **Maintainability Index ($MI \in [0, 100]$)**, and a **Composite Quality Score ($0\text{–}100$, Grade `A`–`F`)**.
+3. **Cross-File Dependency & Change Impact Analysis:** Builds an inter-module import and function call graph and runs **Breadth-First Search (BFS)** over reverse dependency edges to identify **Direct Callers (Depth 1)**, **Transitive Downstream Callers (Depth $\ge 2$)**, **Impact Risk Levels**, and **Git Diff Impact Mapping**.
+4. **Persistent SQLite Storage (`SQLite3`):** Saves all scan sessions, per-file metrics, static findings, and dependency edges in `data/analysis_history.db` so historical analyses remain available across restarts.
+5. **Interactive Desktop GUI (`Tkinter` / `ttk`) & Multi-Format Exports:** Provides a 4-tab desktop interface with real-time keyword search, severity/category filtering, an integrated source-code snippet inspector, and one-click export to **HTML, JSON, and CSV**.
+
+---
+
+## 2. Project Directory Structure
+
+```text
 NguyenTheQuang_20230173_pythonFinal/
 ├── main.py                         # Main entry point (GUI default + --cli headless mode)
 ├── PyGuard.exe                     # Standalone packaged Windows executable (optional convenience build)
@@ -70,23 +60,34 @@ NguyenTheQuang_20230173_pythonFinal/
     ├── NguyenTheQuang_20230173_Report.docx       # Word Report (>= 12 content pages)
     ├── NguyenTheQuang_20230173_Presentation.pptx # Oral defense presentation slides (13 slides)
     └── Test_Cases.md                             # Structured test cases table (TC-01 to TC-20)
+```
 
-3. Installation & Reproducible Launch Instructions
-Prerequisites
-Python 3.10 or newer (includes tkinter, sqlite3, ast, and unittest in the standard library).
-Step 1: Extract the Submission Archive
-Unzip NguyenTheQuang_20230173_pythonFinal.zip and open a terminal in the project root directory:
+---
 
+## 3. Installation & Reproducible Launch Instructions
+
+### Prerequisites
+- **Python 3.10 or newer** (includes `tkinter`, `sqlite3`, `ast`, and `unittest` in the standard library).
+
+### Step 1: Extract the Submission Archive
+Unzip `NguyenTheQuang_20230173_pythonFinal.zip` and open a terminal in the project root directory:
+```bash
 cd NguyenTheQuang_20230173_pythonFinal
+```
 
-Step 2: Launch the Interactive Desktop GUI
+### Step 2: Launch the Interactive Desktop GUI
+```bash
 python main.py
+```
+*(On Windows, you can also double-click `PyGuard.exe` directly; on Linux/macOS, use `python3 main.py` if `python` points to Python 2).*  
+When launched, the GUI automatically loads and scans `sample_project/`, displays the executive KPIs, populates all 4 tabs, and saves the scan session into `data/analysis_history.db`.
 
-(On Windows, you can also double-click PyGuard.exe directly; on Linux/macOS, use python3 main.py if python points to Python 2).
-When launched, the GUI automatically loads and scans sample_project/, displays the executive KPIs, populates all 4 tabs, and saves the scan session into data/analysis_history.db.
-
-Step 3: Run Headless Command-Line (CLI) Analysis & Export Reports
+### Step 3: Run Headless Command-Line (CLI) Analysis & Export Reports
+```bash
 python main.py --cli sample_project --export-dir reports --impact-target database_service.execute_raw_query
+```
 
-Step 4: Run the Automated Test Suite (20 Test Cases)
+### Step 4: Run the Automated Test Suite (20 Test Cases)
+```bash
 python -m unittest discover -s tests -v
+```
